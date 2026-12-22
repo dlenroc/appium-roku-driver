@@ -163,7 +163,7 @@ export class SDK {
     this.odc = new ODC(
       new ODCExecutor({
         signal,
-        address: `http://${options.ip}:8061`,
+        address: `http://${options.ip}:8062`,
       })
     );
   }

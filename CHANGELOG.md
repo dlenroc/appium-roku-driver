@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.14.0](https://github.com/dlenroc/appium-roku-driver/compare/v0.13.1...v0.14.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* require Appium 4 and Node.js 22.22 or newer
+* remove the installed `dev` channel once after the update, On-Device Component uses another port
+
+### Features
+
+* `back`, `getWindowRect` and `getWindowHandle` commands
+* `target` argument for `debugServer` commands
+
+### Bug Fixes
+
+* `ODC` context on Roku OS 16
+* element position in `ODC` context when `inheritParentTransform` is `false`
+* presence, `:contains` and `@*` selectors in `ODC` context
+* `pushFile` sending unrelated data for small files
+* `clear` and `setValue` on text boxes
+* channel being launched twice on session creation
+* session never expiring after BiDi commands
+
 ## [0.13.1](https://github.com/dlenroc/appium-roku-driver/compare/v0.13.0...v0.13.1) (2025-09-05)
 
 

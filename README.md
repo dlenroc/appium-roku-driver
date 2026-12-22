@@ -4,7 +4,7 @@ Roku Driver is a WebDriver that allows testing channels and screensavers using a
 
 ## Prerequisites
 
-- Appium 2.x or 3.x
+- Appium 4.x
 - Roku device with a recent OS and the settings mentioned below:
   - [Roku OS 9.4 or newer](https://support.roku.com/en-gb/article/208755668)
   - [Enable Developer Settings](https://developer.roku.com/en-gb/docs/developer-program/getting-started/developer-setup.md#step-1-set-up-your-roku-device-to-enable-developer-settings)
@@ -32,7 +32,15 @@ The following locator strategies are supported: `tag name`, `link text`, `partia
 
 - `ECP` (default) [External Control Protocol](https://github.com/dlenroc/node-roku/blob/main/packages/ecp#readme) is a context that finds elements quickly but does not expose many attributes.
 
-- `ODC` (WIP) [On-Device Component](https://github.com/dlenroc/node-roku/blob/main/packages/odc#readme) is a context that finds elements more slowly but exposes all attributes. It can be tuned using the `elementResponseAttributes` setting.
+- `ODC` [On-Device Component](https://github.com/dlenroc/node-roku/blob/main/packages/odc#readme) is a context that exposes all attributes. It can be tuned using the `elementResponseAttributes` setting.
+
+Contexts expose the same elements, but not always in the same way. Use `#id` selectors if tests have to work in both of them.
+
+|                                      | `ECP`            | `ODC`       |
+| ------------------------------------ | ---------------- | ----------- |
+| Tag name of a `Group`                | `RenderableNode` | `Group`     |
+| Text of list items and keyboard keys | visible          | not visible |
+| Custom fields and `ContentNode`      | not visible      | visible     |
 
 ### Deep linking
 
@@ -99,7 +107,22 @@ const capabilities = {
 };
 ```
 
+### Debug server targets
+
+Channels that run in their own process must be targeted explicitly in order to use some of the `debugServer` commands, for example `getLoadedTextures`.
+
+```js
+const targets = await driver.executeScript('debugServer:getTargets', []);
+const target = targets.at(-1).id;
+await driver.executeScript('debugServer:getLoadedTextures', [{ target }]);
+```
+
+> **Note:** in WebdriverIO use `executeScript` instead of `execute`, and `ecp:keypress` instead of `back`, when `webSocketUrl` is enabled. In this case WebdriverIO relies on BiDi commands that are specific to browsers.
+
 ### BrightScript Logging
+
+> **Note:** Roku accepts a single console connection at a time, close other clients connected to port `8085`.
+
 
 ```js
 // Forward logs to the console
@@ -209,6 +232,9 @@ driver.switchContext('ECP');
 | [createSession](src/commands/createSession.ts)         | Create a new session                                                                                                                                                                                                                                                                                                                      |
 | [deleteSession](src/commands/deleteSession.ts)         | End the running session                                                                                                                                                                                                                                                                                                                   |
 | [setUrl](src/commands/setUrl.ts)                       | Open a deep link                                                                                                                                                                                                                                                                                                                          |
+| [back](src/commands/back.ts)                           | Press the `Back` button                                                                                                                                                                                                                                                                                                                   |
+| [getWindowHandle](src/commands/getWindowHandle.ts)     | Get the handle of the only window                                                                                                                                                                                                                                                                                                         |
+| [getWindowRect](src/commands/getWindowRect.ts)         | Get the size of the screen                                                                                                                                                                                                                                                                                                                |
 | [active](src/commands/active.ts)                       | Get the currently focused element                                                                                                                                                                                                                                                                                                         |
 | [findElement](src/commands/findElOrEls.ts)             | Search for an element                                                                                                                                                                                                                                                                                                                     |
 | [findElements](src/commands/findElOrEls.ts)            | Search for multiple elements                                                                                                                                                                                                                                                                                                              |

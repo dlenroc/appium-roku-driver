@@ -1,29 +1,65 @@
 name: release-please
+
 on:
   push:
     branches:
       - main
+
+permissions:
+  contents: read
+
 jobs:
-  release-please:
+  # Tags and creates GitHub release for merged release PR
+  release:
     runs-on: ubuntu-latest
+    concurrency:
+      group: release-please-release
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
     steps:
-      - uses: google-github-actions/release-please-action@v3
+      - uses: googleapis/release-please-action@v5
         id: release
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          release-type: node
-          bump-minor-pre-major: true
-          bump-patch-for-minor-pre-major: true
-      - uses: actions/checkout@v3
-        if: ${{ steps.release.outputs.release_created }}
-      - uses: actions/setup-node@v3
-        if: ${{ steps.release.outputs.release_created }}
+          skip-github-pull-request: true
+
+  # Opens and updates release PR, separate job so that a failure here does not
+  # prevent publishing
+  pull-request:
+    runs-on: ubuntu-latest
+    needs: release
+    concurrency:
+      group: release-please-pull-request
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@v5
         with:
-          node-version: 18.x
+          skip-github-release: true
+
+  # If it fails, use "Re-run failed jobs", "Re-run all jobs" publishes nothing
+  publish:
+    runs-on: ubuntu-latest
+    needs: release
+    if: needs.release.outputs.created == 'true'
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release.outputs.tag }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
           registry-url: https://registry.npmjs.org
       - run: npm ci
-        if: ${{ steps.release.outputs.release_created }}
       - run: npm publish --access public
-        if: ${{ steps.release.outputs.release_created }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

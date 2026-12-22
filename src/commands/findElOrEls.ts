@@ -17,12 +17,19 @@ export function findElOrEls(
   context?: any
 ): Promise<Element>;
 
+export function findElOrEls(
+  strategy: string,
+  selector: string,
+  mult: boolean,
+  context?: any
+): Promise<Element | Element[]>;
+
 export async function findElOrEls(
   this: Driver,
   strategy: string,
   selector: string,
   mult: boolean,
-  context: string
+  context?: string
 ): Promise<Element | Element[]> {
   const selectors = context ? appiumUtils.fromWebDriverElement(context) : [];
   const attributes = appiumUtils.getSelectorFields(strategy, selector);
@@ -30,9 +37,13 @@ export async function findElOrEls(
 
   if (mult) {
     const elements = await appiumUtils.retrying({
-      timeout: this.implicitWaitMs,
+      timeout: this.implicitWaitMs ?? Infinity,
       command: async () => {
-        const document = await appiumUtils.getSource.call(this, fields);
+        const document = await appiumUtils.getSource.call(
+          this,
+          fields,
+          context
+        );
         const parent = context
           ? appiumUtils.getElement({ elementId: context, document })
           : document.documentElement;
@@ -53,9 +64,9 @@ export async function findElOrEls(
   }
 
   await appiumUtils.retrying({
-    timeout: this.implicitWaitMs || 0,
+    timeout: this.implicitWaitMs ?? Infinity,
     command: async () => {
-      const document = await appiumUtils.getSource.call(this, fields);
+      const document = await appiumUtils.getSource.call(this, fields, context);
       const parent = context
         ? appiumUtils.getElement({ elementId: context, document })
         : document.documentElement;

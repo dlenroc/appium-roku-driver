@@ -1,4 +1,5 @@
 import { getSelector } from './getSelector.js';
+import { odcFields } from './odcFields.js';
 
 export function getSelectorFields(
   strategy: string,
@@ -14,8 +15,12 @@ export function getSelectorFields(
         fields.add('id');
       }
 
-      for (const [, field] of selector.matchAll(/\[\s*([\w*.-]+)\s*\W?=/g)) {
+      for (const [, field] of selector.matchAll(/\[\s*([\w.-]+)/g)) {
         fields.add(field!);
+      }
+
+      if (/:i?contains\(/.test(selector)) {
+        odcFields.elementTextFields['*'].forEach((field) => fields.add(field));
       }
       break;
     case 'xpath':

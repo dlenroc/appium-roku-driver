@@ -1,6 +1,6 @@
 {
   "name": "@dlenroc/appium-roku-driver",
-  "version": "0.13.3",
+  "version": "0.14.0",
   "description": "Appium Roku Driver",
   "author": "Corneliu Duplachi",
   "repository": "dlenroc/appium-roku-driver",
@@ -13,6 +13,9 @@
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "prepare": "npm run build",
@@ -20,7 +23,7 @@
     "watch": "npm run build -- --watch"
   },
   "engines": {
-    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "appium": {
     "driverName": "roku",
@@ -31,28 +34,28 @@
     "mainClass": "Driver"
   },
   "dependencies": {
-    "@appium/base-driver": "^10.0.0",
-    "@appium/support": "^7.0.0",
-    "@dlenroc/roku-debug-server": "^2.0.2",
-    "@dlenroc/roku-developer-server": "^2.0.2",
-    "@dlenroc/roku-ecp": "^2.1.3",
-    "@dlenroc/roku-odc": "^2.1.3",
-    "@xmldom/xmldom": "^0.8.11",
-    "css-select": "^6.0.0",
+    "@appium/base-driver": "^11.0.3",
+    "@appium/support": "^8.0.3",
+    "@dlenroc/roku-debug-server": "^2.1.0",
+    "@dlenroc/roku-developer-server": "^2.1.0",
+    "@dlenroc/roku-ecp": "^2.2.0",
+    "@dlenroc/roku-odc": "^3.0.0",
+    "@xmldom/xmldom": "^0.9.12",
+    "css-select": "^7.0.0",
     "cssesc": "^3.0.0",
-    "hash-object": "^5.0.1",
-    "jszip": "^3.10.1",
-    "xpath": "^0.0.34"
+    "hash-object": "^5.1.0",
+    "jszip": "^3.10.2",
+    "xpath": "^0.1.0"
   },
   "devDependencies": {
-    "@appium/types": "^1.0.0",
-    "@tsconfig/node20": "^20.1.6",
-    "@tsconfig/strictest": "^2.0.5",
+    "@appium/types": "^3.1.0",
+    "@tsconfig/node22": "^22.0.8",
+    "@tsconfig/strictest": "^2.0.9",
     "@types/cssesc": "^3.0.2",
-    "typescript": "^5.9.2",
-    "webdriverio": "^9.19.2"
+    "typescript": "^7.1.2",
+    "webdriverio": "^10.2.0"
   },
   "peerDependencies": {
-    "appium": "^2.3.0 || ^3.0.0"
+    "appium": "^4.0.0"
   }
 }

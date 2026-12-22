@@ -16,6 +16,7 @@ export async function retrying<Type>(options: {
   while (true) {
     try {
       result = await options.command();
+      exception = undefined;
       hasException = false;
     } catch (e) {
       exception = e;

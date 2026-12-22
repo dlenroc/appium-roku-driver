@@ -2,6 +2,7 @@ import { errors } from '@appium/base-driver';
 import * as ecp from '@dlenroc/roku-ecp';
 import type { Driver } from '../Driver.ts';
 import * as appiumUtils from '../helpers/appium.js';
+import { waitForODC } from './internal/waitForODC.js';
 
 export async function activateApp(
   this: Driver,
@@ -34,4 +35,8 @@ export async function activateApp(
       return state;
     },
   });
+
+  if (appId === 'dev' && this.hasODC) {
+    await waitForODC.call(this);
+  }
 }

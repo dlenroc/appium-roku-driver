@@ -1,26 +1,16 @@
 import { BaseDriver } from '@appium/base-driver';
-import type {
-  DefaultCreateSessionResult,
-  DriverData,
-  W3CDriverCaps,
-} from '@appium/types';
+import type { DefaultCreateSessionResult, W3CDriverCaps } from '@appium/types';
 import type { capabilitiesConstraints as constrains } from '../CapabilitiesConstraints.ts';
 import type { Driver } from '../Driver.ts';
 import { SDK } from '../helpers/sdk.js';
 
 export async function createSession(
   this: Driver,
-  w3cCaps1: W3CDriverCaps<typeof constrains>,
-  w3cCaps2?: W3CDriverCaps<typeof constrains>,
-  w3cCaps3?: W3CDriverCaps<typeof constrains>,
-  driverData?: DriverData[]
+  w3cCapabilities: W3CDriverCaps<typeof constrains>
 ): Promise<DefaultCreateSessionResult<typeof constrains>> {
   const session = await BaseDriver.prototype.createSession.call(
     this,
-    w3cCaps1,
-    w3cCaps2,
-    w3cCaps3,
-    driverData
+    w3cCapabilities
   );
 
   this.opts.context ??= 'ECP';

@@ -7,6 +7,7 @@ export async function pushFile(
 ): Promise<void> {
   await this.sdk.odc.pushFile({
     path,
-    content: Buffer.from(data, 'base64').buffer,
+    // copy, small buffers share memory with unrelated data
+    content: new Uint8Array(Buffer.from(data, 'base64')).buffer,
   });
 }

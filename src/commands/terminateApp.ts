@@ -6,37 +6,14 @@ export async function terminateApp(
   this: Driver,
   appId: string
 ): Promise<boolean> {
-  let state = await appiumUtils.retrying({
+  const state = await appiumUtils.retrying({
     timeout: 1e4,
-    validate: (state, error) => !error && state! <= 2,
+    validate: (state, error) => !error && state! <= 1,
     command: async () => {
-      await this.sdk.ecp
-        .exitApp({ appId: appId as AppId })
-        .catch(async (error) => {
-          const state = await this.queryAppState(appId);
-          if (state === 4) {
-            await this.sdk.ecp.keypress({ key: 'Home' });
-            return;
-          }
-
-          return Promise.reject(error);
-        });
-
+      await this.sdk.ecp.exitApp({ appId: appId as AppId, terminate: true });
       return this.queryAppState(appId);
     },
   });
-
-  if (state === 2) {
-    await this.sdk.debugServer.clearLaunchCaches({
-      signal: AbortSignal.timeout(1e4),
-    });
-
-    state = await appiumUtils.retrying({
-      timeout: 1e4,
-      validate: (state, error) => !error && state! <= 1,
-      command: () => this.queryAppState(appId),
-    });
-  }
 
   return state === 1;
 }

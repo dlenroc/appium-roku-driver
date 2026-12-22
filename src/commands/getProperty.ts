@@ -9,7 +9,7 @@ export async function getProperty(
 ): Promise<string | null> {
   if (name === 'isFocused') {
     const fields = appiumUtils.odcFields.activeElementFields;
-    const document = await appiumUtils.getSource.call(this, fields);
+    const document = await appiumUtils.getSource.call(this, fields, elementId);
     const element = appiumUtils.getElement({ elementId, document });
     const activeElement = domUtils.getActiveElement(document);
     return String(element === activeElement);
@@ -17,7 +17,7 @@ export async function getProperty(
 
   if (name === 'isInFocusChain') {
     const fields = appiumUtils.odcFields.activeElementFields;
-    const document = await appiumUtils.getSource.call(this, fields);
+    const document = await appiumUtils.getSource.call(this, fields, elementId);
     const element = appiumUtils.getElement({ elementId, document });
     const activeElement = domUtils.getActiveElement(document);
     return String(domUtils.contains(element, activeElement));
@@ -25,7 +25,7 @@ export async function getProperty(
 
   if (name === 'isInFocusHierarchy') {
     const fields = appiumUtils.odcFields.activeElementFields;
-    const document = await appiumUtils.getSource.call(this, fields);
+    const document = await appiumUtils.getSource.call(this, fields, elementId);
     const element = appiumUtils.getElement({ elementId, document });
     const activeElement = domUtils.getActiveElement(document);
     return String(

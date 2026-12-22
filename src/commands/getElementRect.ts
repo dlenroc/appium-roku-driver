@@ -8,7 +8,7 @@ export async function getElementRect(
   elementId: string
 ): Promise<Rect> {
   const fields = appiumUtils.odcFields.elementRectFields;
-  const document = await appiumUtils.getSource.call(this, fields);
+  const document = await appiumUtils.getSource.call(this, fields, elementId);
   const element = appiumUtils.getElement({ elementId, document });
   return domUtils.getRect(element);
 }

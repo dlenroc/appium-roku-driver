@@ -7,7 +7,7 @@ export async function elementDisplayed(
   elementId: string
 ): Promise<boolean> {
   const fields = appiumUtils.odcFields.elementDisplayedFields;
-  const document = await appiumUtils.getSource.call(this, fields);
+  const document = await appiumUtils.getSource.call(this, fields, elementId);
   const element = appiumUtils.getElement({ elementId, document });
   return domUtils.isDisplayed(element);
 }

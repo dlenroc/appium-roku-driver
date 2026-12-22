@@ -16,7 +16,12 @@ const elementDisplayedFields = {
 };
 
 const elementRectFields = {
-  '*': ['bounds', ...elementDisplayedFields['*']],
+  '*': [
+    'bounds',
+    'translation',
+    'inheritParentTransform',
+    ...elementDisplayedFields['*'],
+  ],
 };
 
 const elementTextFields = {

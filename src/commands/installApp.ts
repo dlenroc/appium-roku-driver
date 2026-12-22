@@ -2,7 +2,6 @@ import * as odc from '@dlenroc/roku-odc';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import type { Driver } from '../Driver.ts';
-import * as appiumUtils from '../helpers/appium.js';
 
 export async function installApp(this: Driver, appPath: string): Promise<void> {
   const [path, app] = await Promise.all([
@@ -24,17 +23,15 @@ export async function installApp(this: Driver, appPath: string): Promise<void> {
     if (alreadyInstalled) {
       this.log.info('Channel is already installed');
       await this.terminateApp('dev');
+      this.hasODC = true;
       return;
     }
   }
 
   this.log.info('Install channel');
-  const content = new Uint8Array(await odc.inject(source.buffer as ArrayBuffer));
-  await this.sdk.developerServer.installChannel({ content });
-
-  await appiumUtils.retrying({
-    timeout: 1e4,
-    validate: (state) => state === 4,
-    command: () => this.queryAppState('dev'),
-  });
+  const content = new Uint8Array(
+    await odc.inject(new Uint8Array(source).buffer)
+  );
+  await this.sdk.developerServer.installChannel({ content, autoLaunch: false });
+  this.hasODC = true;
 }

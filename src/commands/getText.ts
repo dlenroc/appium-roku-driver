@@ -7,7 +7,7 @@ export async function getText(
   elementId: string
 ): Promise<string> {
   const fields = appiumUtils.odcFields.elementTextFields;
-  const document = await appiumUtils.getSource.call(this, fields);
+  const document = await appiumUtils.getSource.call(this, fields, elementId);
   const element = appiumUtils.getElement({ elementId, document });
   return domUtils.getText(element);
 }

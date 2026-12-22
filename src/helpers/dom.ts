@@ -1,6 +1,7 @@
 export * from './dom/document/getActiveElement.js';
 export * from './dom/document/parse.js';
 export * from './dom/element/contains.js';
+export * from './dom/element/getActiveTextBox.js';
 export * from './dom/element/getAttribute.js';
 export * from './dom/element/getChain.js';
 export * from './dom/element/getElementByCss.js';
@@ -10,6 +11,7 @@ export * from './dom/element/getElementsByXpath.js';
 export * from './dom/element/getRect.js';
 export * from './dom/element/getTagName.js';
 export * from './dom/element/getText.js';
+export * from './dom/element/getTextBox.js';
 export * from './dom/element/getXPath.js';
 export * from './dom/element/isDisplayed.js';
 export * from './dom/element/isTag.js';

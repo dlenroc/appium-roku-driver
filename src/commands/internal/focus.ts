@@ -17,7 +17,7 @@ export async function focus(
     ],
   };
 
-  let document = await appiumUtils.getSource.call(this, fields);
+  let document = await appiumUtils.getSource.call(this, fields, elementId);
   let activeElement = domUtils.getActiveElement(document);
   let targetElement = appiumUtils.getElement({ elementId, document });
   let previousActiveElementId: string | undefined;
@@ -75,7 +75,7 @@ export async function focus(
       timeout: 2000,
       validate: (r, e) => !!(r || e),
       command: async () => {
-        document = await appiumUtils.getSource.call(this, fields);
+        document = await appiumUtils.getSource.call(this, fields, elementId);
         activeElement = domUtils.getActiveElement(document);
         targetElement = appiumUtils.getElement({ elementId, document });
 

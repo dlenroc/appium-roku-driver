@@ -6,6 +6,12 @@ import * as Commands from './commands.js';
 import { updateSetting } from './commands/internal/updateSetting.js';
 import type { SDK } from './helpers/sdk.js';
 
+const allCommands: ReadonlySet<string> = new (class extends Set<string> {
+  override has(): boolean {
+    return true;
+  }
+})();
+
 class RokuDriver
   extends BaseDriver<typeof capabilitiesConstraints>
   implements ExternalDriver<typeof capabilitiesConstraints>
@@ -22,12 +28,15 @@ class RokuDriver
     'xpath',
   ];
 
-  public override get isCommandsQueueEnabled(): boolean {
-    return false;
+  // Commands are executed concurrently. The queue itself must stay enabled,
+  // otherwise Appium does not restart the new command timeout.
+  public override get queueExemptCommands(): ReadonlySet<string> {
+    return allCommands;
   }
 
   protected socket?: Socket | undefined;
   protected fields: Record<string, string[]> | undefined;
+  protected hasODC = false;
   protected pressedKey?: string | undefined;
   protected sdk!: SDK;
 }

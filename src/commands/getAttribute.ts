@@ -7,7 +7,11 @@ export async function getAttribute(
   name: string,
   elementId: string
 ): Promise<string | null> {
-  const document = await appiumUtils.getSource.call(this, { '*': [name] });
+  const document = await appiumUtils.getSource.call(
+    this,
+    { '*': [name] },
+    elementId
+  );
   const element = appiumUtils.getElement({ elementId, document });
   return domUtils.getAttribute(element, name);
 }

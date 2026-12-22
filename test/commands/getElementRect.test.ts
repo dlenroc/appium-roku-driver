@@ -17,7 +17,7 @@ after(async () => {
 });
 
 it('getElementRect', async (ctx) => {
-  await driver.$('#test').waitForDisplayed({ timeout: 1e4 });
+  await driver.$$('#test')[0]!.waitForDisplayed({ timeout: 1e4 });
   await driver.$$('#test').map(async (testElement) => {
     const name = await testElement.$('#name').getText();
     await ctx.test(name, async () => {

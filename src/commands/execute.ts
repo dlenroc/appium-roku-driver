@@ -29,13 +29,22 @@ export async function execute(
   }
 
   const fn = (this.sdk as any)[component][method];
+  const config: unknown[] = [];
+
+  if (component === 'debugServer') {
+    const { target, ...payload } = (args[0] ?? {}) as Record<string, unknown>;
+
+    if (target !== undefined) {
+      config.push({ target });
+      args = Object.keys(payload).length || fn.length > 1 ? [payload] : [];
+    }
+  }
+
   if (args.length && fn.length < 2) {
     throw new errors.InvalidArgumentError(
       `Method "${method}" from component "${component}" does not accept arguments`
     );
   }
 
-  return args.length
-    ? (this.sdk as any)[component][method](args[0])
-    : (this.sdk as any)[component][method]();
+  return (this.sdk as any)[component][method](...args.slice(0, 1), ...config);
 }
